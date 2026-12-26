@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +34,7 @@ p{margin:0}
 .lb{font:600 12px/1.3 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .mu{color:var(--mu)}
 .wrap{max-width:880px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
-#top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top)}
+#top{position:sticky;top:0;z-index:20;background:#0a0b0d;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top)}
 #top .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.08em;flex:1}
 .bk{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--ln);border-radius:4px;color:var(--ink);flex:none}
@@ -67,7 +67,8 @@ main{padding:20px 0 calc(140px + env(safe-area-inset-bottom))}
 .wk .rt{font:500 13px var(--mono);color:var(--mu);white-space:nowrap;display:flex;align-items:center;gap:8px}
 .wk.done .tx b{color:var(--mu)}
 .wk.done .rt{color:var(--ok)}
-.sec{margin:28px 0 10px}
+.sec{margin:30px 0 12px}
+.lb.sec{display:block;font:600 19px/1.1 "Barlow Condensed","Inter Tight",sans-serif;letter-spacing:.06em;color:var(--ink);padding-bottom:8px;border-bottom:1px solid var(--ln2)}
 .note{font-size:14px;color:var(--mu);padding:12px 14px;border:1px solid var(--ln);margin-top:16px;display:block;text-decoration:none}
 .note b{color:var(--ink);font-weight:600}
 .btn{height:48px;padding:0 18px;background:transparent;border:1px solid var(--ln2);font:600 13px Inter;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:8px}
@@ -477,11 +478,11 @@ function vPick(){
  <div class="sum kpi"><div><span class="lb">Blocco</span><b>${blk}</b><small>${esc(blkS)}</small></div><div><span class="lb">Sedute</span><b>${n}/4</b><small>settimana</small></div><div><span class="lb">Corsa · km</span><b>${fk(km)}</b><small>${fk(kmG)} palestra · ${fk(km-kmG)} fuori</small></div><div><span class="lb">Passo gara</span><b>${pc?fmtT(pc):'—'}</b><small>${pc?'/km':'<a href="#scheda" style="color:var(--ac)">imposta</a>'}</small></div></div>
  <p class="lb sec" style="margin-top:20px">Blocco · ${esc(fmtD(S.settings.blockStart))} → ${esc(fmtD(end))}</p><div class="tl">${tl}</div>
  ${nx}
- <p class="lb sec">Settimana · tocca per avviare</p><div class="list">${ORDER.map(card).join('')}</div>
+ <p class="lb sec">Settimana</p><div class="list">${ORDER.map(card).join('')}</div>
  <p class="lb sec">Ultima seduta</p>${last?`<button class="lastc" data-a="tab" data-t="calendario"><span class="tx"><b>${esc(W[last.wid]?W[last.wid].n:(ACT[last.act||'corsa']||ACT.corsa)[0])}</b><span class="meta">${esc(fmtD(last.date).toUpperCase())} · ${mins(last)}' · RPE ${last.fb&&last.fb.rpe?esc(last.fb.rpe):'—'} · CARICO ${sLoad(last)||'—'}</span></span>${arrow}</button>`:'<p class="note" style="margin-top:0">Nessuna seduta ancora registrata.</p>'}
- <p class="lb sec" style="display:flex;justify-content:space-between;align-items:center">Attività extra · settimana<button class="btn" data-a="alt" style="height:36px;padding:0 12px">+ Aggiungi</button></p>${(()=>{const ex=weekRuns().filter(x=>x.wid==='run');return ex.length?ex.map(sessCard).join(''):'<p class="note" style="margin-top:0">Corsa, camminata, bici o nuoto: aggiungile con il + quando vuoi.</p>'})()}
+ <p class="lb sec" style="display:flex;justify-content:space-between;align-items:center">Attività extra<button class="btn" data-a="alt" style="height:36px;padding:0 12px">+ Aggiungi</button></p>${(()=>{const ex=weekRuns().filter(x=>x.wid==='run');return ex.length?ex.map(sessCard).join(''):'<p class="note" style="margin-top:0">Corsa, camminata, bici o nuoto: aggiungile con il + quando vuoi.</p>'})()}
  <p class="lb sec">Performance</p><div class="sum perf">${perf.map(x=>`<div><span class="lb">${x[0]}</span><b>${x[1]}</b><small>${esc(x[2])}</small></div>`).join('')}</div>
- <p class="lb sec">Carico · ultime 8 settimane</p><div class="wl">${wl}</div>
+ <p class="lb sec">Carico 8 settimane</p><div class="wl">${wl}</div>
  `;
 }
 /* ---------- alternative ---------- */
@@ -751,7 +752,7 @@ function vScheda(){
  <div class="btns" style="margin-top:12px"><button class="btn pri" data-a="export">Esporta dati</button><button class="btn" data-a="copyexp">Copia testo</button></div>
  <label class="btn" style="width:100%;margin-top:8px;cursor:pointer">Importa backup<input type="file" id="impf" accept=".json,application/json,text/plain" hidden></label>
  <p class="meta" style="margin-top:10px">ESPORTA E CARICA IL FILE IN CHAT CON CLAUDE PER AGGIORNARE LA SCHEDA. FAI UN BACKUP OGNI TANTO.</p></section>
- <p class="lb sec">Sedute · tocca un esercizio</p>${ws}<p class="meta" style="text-align:center;margin:28px 0 0">TEMPRA 1.3 · HYBRID PERFORMANCE LOG</p>`;
+ <p class="lb sec">Sedute</p>${ws}<p class="meta" style="text-align:center;margin:28px 0 0">TEMPRA 1.3 · HYBRID PERFORMANCE LOG</p>`;
 }
 
 /* ---------- export ---------- */
