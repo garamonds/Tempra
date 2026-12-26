@@ -68,6 +68,8 @@ main{padding:20px 0 calc(140px + env(safe-area-inset-bottom))}
 .wk.done .tx b{color:var(--mu)}
 .wk.done .rt{color:var(--ok)}
 .sec{margin:30px 0 12px}
+body.home #top{display:none}
+body.home #app{padding-top:calc(env(safe-area-inset-top) + 20px)}
 .lb.sec{display:block;font:600 19px/1.1 "Barlow Condensed","Inter Tight",sans-serif;letter-spacing:.06em;color:var(--ink);padding-bottom:8px;border-bottom:1px solid var(--ln2)}
 .note{font-size:14px;color:var(--mu);padding:12px 14px;border:1px solid var(--ln);margin-top:16px;display:block;text-decoration:none}
 .note b{color:var(--ink);font-weight:600}
@@ -474,7 +476,7 @@ function vPick(){
  const sq=best('squat'),op=best('ohp'),hx=S.sessions.filter(x=>x.wid==='hyrox').map(hxStats).filter(o=>o.avg),simT=S.sessions.filter(x=>x.wid==='sim').map(x=>Object.values(x.sets||{}).filter(v=>v.done&&v.t).reduce((a,v)=>a+v.t,0)).filter(t=>t>0);
  const perf=[['Back squat · 1RM',sq?fk(Math.round(sq.e*2)/2)+' kg':'—',sq?fk(sq.kg)+'×'+(sq.reps??''):'nessun dato'],['Military · 1RM',op?fk(Math.round(op.e*2)/2)+' kg':'—',op?fk(op.kg)+'×'+(op.reps??''):'nessun dato'],['HYROX · media 500',hx.length?fmtT(Math.min(...hx.map(o=>o.avg))):'—','miglior seduta'],['Sim gara',simT.length?hms(Math.min(...simT)):'—','obiettivo '+hms(goal())]];
  let wl='';for(let i=7;i>=0;i--){const m0=addD(monday(now),-7*i),a2=dk(m0),b2=dk(addD(m0,7)),ss=S.sessions.filter(x=>x.date>=a2&&x.date<b2);const ld=ss.reduce((x,y)=>x+(sLoad(y)||0),0);wl+=`<div style="--h:${Math.min(100,ld/30)}%" class="${i===0?'cur':''}"><i></i><span>${m0.getDate()}/${m0.getMonth()+1}</span></div>`}
- return `<div class="dh"><div class="logo"><svg width="56" height="56" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="180" fill="#16181b"/><rect x="1" y="1" width="1022" height="1022" rx="179" fill="none" stroke="#2a2e35" stroke-width="4"/><rect x="196" y="262" width="34" height="164" fill="#e8eaed"/><rect x="244" y="292" width="24" height="104" fill="#e8eaed"/><rect x="794" y="262" width="34" height="164" fill="#e8eaed"/><rect x="756" y="292" width="24" height="104" fill="#e8eaed"/><rect x="268" y="326" width="488" height="36" fill="#e8eaed"/><path d="M478 362 L558 362 L526 790 L446 790 Z" fill="#e8eaed"/><path d="M402 560 L432 560 L408 790 L378 790 Z" fill="#ff5a1f"/></svg></div><div><p class="lb">${greet} · ${GG[(now.getDay()+6)%7]} ${now.getDate()} ${MESI[now.getMonth()]}</p><h1>Tempra</h1><p class="meta">HYBRID PERFORMANCE LOG</p></div></div>
+ return `<div class="dh"><div class="logo"><svg width="56" height="56" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="180" fill="#16181b"/><rect x="1" y="1" width="1022" height="1022" rx="179" fill="none" stroke="#2a2e35" stroke-width="4"/><rect x="196" y="262" width="34" height="164" fill="#e8eaed"/><rect x="244" y="292" width="24" height="104" fill="#e8eaed"/><rect x="794" y="262" width="34" height="164" fill="#e8eaed"/><rect x="756" y="292" width="24" height="104" fill="#e8eaed"/><rect x="268" y="326" width="488" height="36" fill="#e8eaed"/><path d="M478 362 L558 362 L526 790 L446 790 Z" fill="#e8eaed"/><path d="M402 560 L432 560 L408 790 L378 790 Z" fill="#ff5a1f"/></svg></div><div><p class="lb">${GG[(now.getDay()+6)%7]} ${now.getDate()} ${MESI[now.getMonth()]}</p><h1>Tempra</h1><p class="meta">HYBRID PERFORMANCE LOG</p></div></div>
  <div class="sum kpi"><div><span class="lb">Blocco</span><b>${blk}</b><small>${esc(blkS)}</small></div><div><span class="lb">Sedute</span><b>${n}/4</b><small>settimana</small></div><div><span class="lb">Corsa · km</span><b>${fk(km)}</b><small>${fk(kmG)} palestra · ${fk(km-kmG)} fuori</small></div><div><span class="lb">Passo gara</span><b>${pc?fmtT(pc):'—'}</b><small>${pc?'/km':'<a href="#scheda" style="color:var(--ac)">imposta</a>'}</small></div></div>
  <p class="lb sec" style="margin-top:20px">Blocco · ${esc(fmtD(S.settings.blockStart))} → ${esc(fmtD(end))}</p><div class="tl">${tl}</div>
  ${nx}
@@ -769,7 +771,7 @@ function render(){
  chRO.disconnect();
  document.querySelectorAll('#tabs button').forEach(b=>b.dataset.t===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  pill();
- const isHome=S.tab==='oggi'&&(!S.active||S.home);$('#back').style.display=isHome?'none':'grid';
+ const isHome=S.tab==='oggi'&&(!S.active||S.home);document.body.classList.toggle('home',isHome);$('#back').style.display=isHome?'none':'grid';
  if(!ready){app.innerHTML='<p class="load">Caricamento…</p>';return}
  if(S.tab==='calendario')app.innerHTML=vCal();
  else if(S.tab==='progressi'){app.innerHTML=vProg();document.querySelectorAll('.chart').forEach(el=>chRO.observe(el))}
