@@ -226,6 +226,16 @@ body.home #app{padding-top:calc(env(safe-area-inset-top) + 20px)}
 .sh .lb{margin:20px 0 8px;display:block}
 .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln)}
 .chips.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.cn button{font:600 14px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:0 2px;white-space:nowrap;overflow:hidden}
+.sh input,.sh textarea{width:100%;max-width:100%;-webkit-appearance:none;appearance:none;border-radius:4px;background:var(--bg);border:1px solid var(--ln2);color:var(--ink);padding:0 12px;box-shadow:none;outline:0}
+.sh textarea{padding:10px 12px;font:400 15px Inter,sans-serif}
+.sh input:focus,.sh textarea:focus{border-color:var(--ac)}
+.sh input::placeholder,.sh textarea::placeholder{color:var(--dim)}
+.sm.frm>div{padding:12px}
+.sm.frm .lb{margin:0}
+.sm.frm{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sm.frm>div:last-child:nth-child(odd){grid-column:1/-1}
+.chips button{color:var(--ink)}
 .chips button{height:48px;background:var(--s1);font:600 15px var(--mono)}
 .chips button[aria-pressed=true]{background:var(--ink);color:#0a0b0d}
 textarea,input[type=date],select{display:block;width:100%;border:1px solid var(--ln);background:var(--s2);padding:12px;font-size:16px;resize:vertical}
@@ -519,14 +529,14 @@ function openRun(rep,act){
  const fld=(id,l,ph,mode)=>`<div><label class="lb" for="${id}">${l}</label><input id="${id}" inputmode="${mode||'decimal'}" placeholder="${ph}" style="height:48px;font:600 20px var(--mono);margin-top:6px"></div>`;
  const types={corsa:['Facile','Ritmo','Ripetute','Lungo'],bici:['Facile','Medio','Intenso','Lungo'],cammino:['Pianura','Collina','Montagna'],nuoto:['Tecnica','Medio','Intenso'],altro:[]}[act];
  $('#sheet').innerHTML=`<div class="sh" role="dialog" aria-label="${ACT[act][0]}"><p class="lb">+ Nuova attività</p><h2 style="margin-top:6px">${ACT[act][0]}</h2>
- <span class="lb">Conta come</span>${ch('rep',['',...opts],['Extra',...opts.map(w=>'Al posto di '+W[w].t)],'c3')}
- <div class="sm" style="grid-template-columns:1fr 1fr">${act!=='altro'?fld('rn-d',act==='nuoto'?'Distanza m':'Distanza km',act==='nuoto'?'1500':act==='bici'?'40':'8,0'):''}${fld('rn-t','Durata','42:30','numeric')}${act!=='nuoto'&&act!=='altro'?fld('rn-e','Dislivello m','120','numeric'):''}${fld('rn-h','FC media','148','numeric')}${act==='corsa'||act==='bici'?fld('rn-hm','FC max','176','numeric'):''}</div>
+ <span class="lb">Conta come · extra o al posto di</span>${ch('rep',['',...opts],['Extra',...opts.map(w=>W[w].t)],'cn')}
+ <div class="sm frm">${act!=='altro'?fld('rn-d',act==='nuoto'?'Distanza m':'Distanza km',act==='nuoto'?'1500':act==='bici'?'40':'8,0'):''}${fld('rn-t','Durata','42:30','numeric')}${act!=='nuoto'&&act!=='altro'?fld('rn-e','Dislivello m','120','numeric'):''}${fld('rn-h','FC media','148','numeric')}${act==='corsa'||act==='bici'?fld('rn-hm','FC max','176','numeric'):''}</div>
  <p class="meta" id="rn-p" style="margin-top:8px">${act==='altro'?'':'PASSO —'}</p>
- ${types.length?`<span class="lb">Tipo</span>${ch('type',types,null,'')}`:''}
+ ${types.length?`<span class="lb">Tipo</span>${ch('type',types,null,'cn')}`:''}
  <span class="lb">RPE</span>${ch('rpe',[1,2,3,4,5,6,7,8,9,10])}
  <label class="lb" for="rn-n">Note</label><textarea id="rn-n" rows="2"></textarea>
  <div class="btns"><button class="btn" data-a="fbx">Annulla</button><button class="btn pri" data-a="runsave">Salva</button></div></div>`;
- const tc=$('#sheet').querySelector('[data-g=type]');if(tc)tc.style.gridTemplateColumns=`repeat(${types.length},minmax(0,1fr))`;
+ const rc=$('#sheet').querySelector('[data-g=rep]');if(rc)rc.style.gridTemplateColumns=`repeat(${opts.length+1},minmax(0,1fr))`;const tc=$('#sheet').querySelector('[data-g=type]');if(tc)tc.style.gridTemplateColumns=`repeat(${types.length},minmax(0,1fr))`;
  $('#sheet').hidden=false;
 }
 const actPace=(act,d,t)=>!d||!t?'—':act==='bici'?fk(Math.round(d/(t/3600)*10)/10)+' km/h':act==='nuoto'?fmtT(t/(d/100))+'/100 m':fmtT(t/d)+'/km';
