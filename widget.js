@@ -36,7 +36,7 @@ const done = {};
 week.forEach(s => { const w = s.wid === "run" ? s.replaces : s.wid === "sim" ? "hyrox" : s.wid; if (w) done[w] = true; });
 const nDone = ORDER.filter(w => done[w]).length;
 const next = ORDER.find(w => !done[w]);
-const sKm = s => (s.wid === "run" && s.act && s.act !== "corsa" ? 0 : (s.dist || 0)) + Object.values(s.sets || {}).filter(x => x.done && DIST[x.ex]).reduce((a, x) => a + DIST[x.ex], 0) / 1000;
+const sKm = s => (s.wid === "run" && s.act && s.act !== "corsa" ? 0 : (s.dist || 0)) + Object.values(s.sets || {}).filter(x => x.done && DIST[x.ex]).reduce((a, x) => a + (x.m != null ? x.m : DIST[x.ex]), 0) / 1000;
 const km = week.reduce((a, s) => a + sKm(s), 0);
 const last = sessions.slice().sort((a, b) => (b.end || 0) - (a.end || 0))[0];
 const bw = Math.floor((monday(now) - monday(new Date(blockStart + "T12:00:00"))) / 6048e5) + 1;
